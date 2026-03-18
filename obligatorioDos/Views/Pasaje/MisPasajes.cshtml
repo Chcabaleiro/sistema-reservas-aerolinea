@@ -1,0 +1,58 @@
+﻿@using Dominio
+@{
+    ViewData["Title"] = "Mis Pasajes";
+}
+
+<style>
+    body {
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/img/home2.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card p-5 shadow-sm bg-white bg-opacity-75">
+                <h2 class="text-center mb-4">Mis Pasajes Comprados</h2>
+
+                @if (ViewBag.Listado == null || ViewBag.Listado.Count == 0)
+                {
+                    <div class="alert alert-warning text-center">
+                        <i class="bi bi-info-circle"></i> No hay pasajes registrados.
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle text-center">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Nro Vuelo</th>
+                                    <th>Fecha</th>
+                                    <th>Ruta</th>
+                                    <th>Equipaje</th>
+                                    <th>Precio Final</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (Pasaje p in ViewBag.Listado)
+                                {
+                                    <tr>
+                                        <td>@p.Vuelo.NroVuelo</td>
+                                        <td>@p.FechaVuelo.ToShortDateString()</td>
+                                        <td>@p.Vuelo.Ruta.AeropuertoSalida.CodigoIATA - @p.Vuelo.Ruta.AeropuertoLlegada.CodigoIATA</td>
+                                        <td>@p.TipoEquipaje</td>
+                                        <td>$@p.PrecioFinal</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+

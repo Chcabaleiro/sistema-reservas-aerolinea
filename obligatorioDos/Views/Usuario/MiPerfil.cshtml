@@ -1,0 +1,46 @@
+﻿@using Dominio
+
+@{
+    ViewData["Title"] = "Perfil del cliente";
+    Cliente c = ViewBag.Cliente;
+}
+
+<style>
+    body {
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/img/home2.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm p-5 bg-white bg-opacity-75">
+                <h2 class="text-center mb-4">Mi Perfil</h2>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger text-center">@ViewBag.Error</div>
+                }
+                else if (c != null)
+                {
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Nombre:</strong> @c.Nombre</li>
+                        <li class="list-group-item"><strong>Correo electrónico:</strong> @c.CorreoElectronico</li>
+                        <li class="list-group-item"><strong>Documento de identidad:</strong> @c.DocumentoIdentidad</li>
+                        <li class="list-group-item"><strong>Nacionalidad:</strong> @c.Nacionalidad</li>
+
+                        @if (c is ClientePremium premium)
+                        {
+                            <li class="list-group-item"><strong>Puntos acumulados:</strong> @premium.Puntos</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <div class="alert alert-warning text-center">No se pudo cargar el perfil.</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

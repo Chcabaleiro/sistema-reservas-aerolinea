@@ -1,0 +1,66 @@
+﻿@using Dominio
+
+@{
+    ViewData["Title"] = "AltaClienteOcasional";
+}
+
+<style>
+    body {
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/img/home2.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card p-5 bg-white bg-opacity-75 shadow-sm">
+                <h2 class="mb-4 text-center">
+                    <i class="bi bi-person-plus-fill"></i> Alta Cliente Ocasional
+                </h2>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger text-center">@ViewBag.Error</div>
+                }
+
+                @if (ViewBag.Exito != null)
+                {
+                    <div class="alert alert-success text-center">@ViewBag.Exito</div>
+                }
+
+                <form action="/usuario/AltaClienteOcasional" method="post">
+                    <div class="mb-3">
+                        <label for="inputCorreo" class="form-label">Correo electrónico</label>
+                        <input type="email" name="correoElectronico" id="inputCorreo" placeholder="Correo" class="form-control" value="@ViewBag.CorreoElectronico" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="inputContrasenia" class="form-label">Contraseña</label>
+                        <input type="password" name="contrasenia" id="inputContrasenia" placeholder="Contraseña" class="form-control" value="@ViewBag.Contrasenia" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="inputDocumento" class="form-label">Documento de identidad</label>
+                        <input type="text" name="documentoIdentidad" id="inputDocumento" placeholder="Documento" class="form-control" value="@ViewBag.DocumentoIdentidad" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="inputNombre" class="form-label">Nombre</label>
+                        <input type="text" name="nombre" id="inputNombre" placeholder="Nombre" class="form-control" value="@ViewBag.Nombre" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="inputNacionalidad" class="form-label">Nacionalidad</label>
+                        <input type="text" name="nacionalidad" id="inputNacionalidad" placeholder="Nacionalidad" class="form-control" value="@ViewBag.Nacionalidad" />
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <input type="submit" value="Crear" class="btn btn-primary btn-lg mt-3" />
+                        <a href="~/Usuario/Login" class="btn btn-secondary btn-lg mt-2">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

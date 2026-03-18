@@ -1,0 +1,48 @@
+﻿@using Dominio
+
+@{
+    ViewData["Title"] = "AltaClienteOcasional";
+}
+
+<h1>Alta Cliente Ocasional</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (ViewBag.Exito != null)
+{
+    <div class="alert alert-success">@ViewBag.Exito</div>
+}
+
+<br />
+
+<form action="/usuario/AltaClienteOcasional" method="post" class="p-4 border rounded shadow-sm bg-white">
+    <div class="mb-3">
+        <label for="inputCorreo" class="form-label">Correo electrónico</label>
+        <input type="email" name="correoElectronico" id="inputCorreo" placeholder="Correo" class="form-control" value="@ViewBag.CorreoElectronico" />
+    </div>
+
+    <div class="mb-3">
+        <label for="inputContrasenia" class="form-label">Contraseña (alfanumérica, mín. 8)</label>
+        <input type="password" name="contrasenia" id="inputContrasenia" placeholder="Contraseña" class="form-control" value="@ViewBag.Contrasenia" />
+    </div>
+
+    <div class="mb-3">
+        <label for="inputDocumento" class="form-label">Documento de identidad</label>
+        <input type="text" name="documentoIdentidad" id="inputDocumento" placeholder="Documento" class="form-control" value="@ViewBag.DocumentoIdentidad" />
+    </div>
+
+    <div class="mb-3">
+        <label for="inputNombre" class="form-label">Nombre</label>
+        <input type="text" name="nombre" id="inputNombre" placeholder="Nombre" class="form-control" value="@ViewBag.Nombre" />
+    </div>
+
+    <div class="mb-3">
+        <label for="inputNacionalidad" class="form-label">Nacionalidad</label>
+        <input type="text" name="nacionalidad" id="inputNacionalidad" placeholder="Nacionalidad" class="form-control" value="@ViewBag.Nacionalidad" />
+    </div>
+
+    <input type="submit" value="Crear" class="btn btn-success mt-3" />
+</form>

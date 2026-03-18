@@ -1,0 +1,64 @@
+﻿@using Dominio;
+@{
+    ViewData["Title"] = "Listado de Vuelos";
+}
+
+<style>
+    body {
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/img/home2.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="card bg-white bg-opacity-75 shadow p-4">
+        <h2 class="text-center mb-4">Listado de Vuelos</h2>
+
+        <form asp-controller="Vuelo" asp-action="BuscarVueloPorAeropuerto" method="post" class="row g-3 mb-4">
+            <div class="col-md-5">
+                <input type="text" name="aeropuertoSalida" class="form-control" placeholder="Aeropuerto salida" />
+            </div>
+            <div class="col-md-5">
+                <input type="text" name="aeropuertoLlegada" class="form-control" placeholder="Aeropuerto llegada" />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Buscar</button>
+            </div>
+        </form>
+
+        @if (ViewBag.Listado == null || ViewBag.Listado.Count == 0)
+        {
+            <div class="alert alert-danger text-center">No hay vuelos disponibles.</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nro de Vuelo</th>
+                            <th>Ruta</th>
+                            <th>Aeronave</th>
+                            <th>Frecuencia</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Vuelo v in ViewBag.Listado)
+                        {
+                            <tr>
+                                <td>@v.NroVuelo</td>
+                                <td>@v.Ruta.AeropuertoSalida.CodigoIATA - @v.Ruta.AeropuertoLlegada.CodigoIATA</td>
+                                <td>@v.Aeronave.Fabricante - @v.Aeronave.Modelo</td>
+                                <td>@string.Join(", ", v.Frecuencia)</td>
+                                <td>
+                                    <a href="/Pasaje/Comprar?nroVuelo=@v.NroVuelo" class="btn btn-success btn-sm px-3">Comprar</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

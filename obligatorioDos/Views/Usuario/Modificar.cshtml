@@ -1,0 +1,86 @@
+﻿@using Dominio
+
+@{
+    ViewData["Title"] = "Modificar Cliente";
+    Cliente c = ViewBag.Cliente;
+}
+
+<style>
+    body {
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/img/home2.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card p-5 shadow-sm bg-white bg-opacity-75">
+                <h2 class="text-center mb-4">Modificar Cliente</h2>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger text-center shadow-sm">
+                        <i class="bi bi-exclamation-triangle-fill"></i> @ViewBag.Error
+                    </div>
+                }
+                else if (c != null)
+                {
+                    <form method="post" action="/Usuario/ProcesarModificar">
+                        <input type="hidden" name="correo" value="@c.CorreoElectronico" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nombre:</label>
+                            <p class="form-control-plaintext">@c.Nombre</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Correo:</label>
+                            <p class="form-control-plaintext">@c.CorreoElectronico</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Documento:</label>
+                            <p class="form-control-plaintext">@c.DocumentoIdentidad</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nacionalidad:</label>
+                            <p class="form-control-plaintext">@c.Nacionalidad</p>
+                        </div>
+
+                        @if (c is ClientePremium premium)
+                        {
+                            <div class="mb-3">
+                                <label for="puntos" class="form-label fw-semibold">Puntos acumulados:</label>
+                                <input type="number" id="puntos" name="puntos" class="form-control" value="@premium.Puntos" min="0" />
+                            </div>
+                        }
+                        else if (c is ClienteOcasional ocasional)
+                        {
+                            <div class="mb-3">
+                                <label for="elegible" class="form-label fw-semibold">Elegible para regalo cabina:</label>
+                                <select id="elegible" name="esElegible" class="form-select">
+                                    <option value="true" selected="@(ocasional.ElegibleRegaloCabina ? "selected" : null)">Sí</option>
+                                    <option value="false" selected="@(ocasional.ElegibleRegaloCabina ? null : "selected")">No</option>
+                                </select>
+                            </div>
+                        }
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary px-4 mt-3">
+                                <i class="bi bi-save"></i> Guardar cambios
+                            </button>
+                        </div>
+                    </form>
+                }
+                else
+                {
+                    <div class="alert alert-warning text-center">
+                        <i class="bi bi-info-circle"></i> No se pudo cargar la información del cliente.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

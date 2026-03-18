@@ -1,0 +1,73 @@
+﻿@using Dominio;
+@{
+    ViewData["Title"] = "Listado";
+}
+
+<style>
+    body {
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/img/home2.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card p-5 shadow-sm bg-white bg-opacity-75">
+                <h2 class="text-center mb-4">Listado de Vuelos</h2>
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger text-center shadow-sm">
+                        <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+                    </div>
+                }
+                else if (TempData["Exito"] != null)
+                {
+                    <div class="alert alert-success text-center shadow-sm">
+                        <i class="bi bi-check-circle-fill"></i> @TempData["Exito"]
+                    </div>
+                }
+
+                @if (ViewBag.Listado == null || ViewBag.Listado.Count == 0)
+                {
+                    <div class="alert alert-warning text-center">
+                        <i class="bi bi-info-circle"></i> No hay vuelos disponibles.
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle text-center">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Nro de Vuelo</th>
+                                    <th>Ruta</th>
+                                    <th>Aeronave</th>
+                                    <th>Frecuencia</th>
+                                    <th>Comprar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (Vuelo v in ViewBag.Listado)
+                                {
+                                    <tr>
+                                        <td>@v.NroVuelo</td>
+                                        <td>@v.Ruta.AeropuertoSalida.CodigoIATA - @v.Ruta.AeropuertoLlegada.CodigoIATA</td>
+                                        <td>@v.Aeronave.Fabricante - @v.Aeronave.Modelo</td>
+                                        <td>@string.Join(", ", v.Frecuencia)</td>
+                                        <td>
+                                            <a href="/Pasaje/Comprar?nroVuelo=@v.NroVuelo" class="btn btn-primary btn-sm">
+                                                Comprar
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

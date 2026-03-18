@@ -1,0 +1,38 @@
+﻿@using Dominio;
+@{
+    ViewData["Title"] = "Listado";
+}
+
+<h1>Listado</h1>
+
+@if (ViewBag.Listado == null || ViewBag.Listado.Count == 0)
+{
+    <div class="alert alert-danger">No hay vuelos</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Numero de vuelo</th>
+                <th>Ruta</th>
+                <th>Aeronave</th>
+                <th>Frecuencia</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Vuelo v in ViewBag.Listado)
+            {
+                <tr>
+                    <td>@v.NroVuelo</td>
+                    <td>@v.Ruta.AeropuertoSalida - @v.Ruta.AeropuertoLlegada</td>
+                    <td>@v.Aeronave.Fabricante - @v.Aeronave.Modelo</td>
+                    <td>@string.Join(", ", v.Frecuencia)</td>
+                    
+                    @* Agregar boton de compra a cada uno de los vuelos *@
+
+                </tr>
+            }
+        </tbody>
+    </table>
+}

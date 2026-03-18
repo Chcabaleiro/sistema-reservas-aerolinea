@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<style>
+    body {
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/img/home2.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg p-5 bg-white rounded text-center">
+                <h2 class="mb-4 text-primary">¡Bienvenido de nuevo!</h2>
+                <p class="text-muted mb-3">Ingresá tus datos para continuar tu viaje ✈️</p>
+
+                <form action="~/usuario/Login" method="post">
+                    <div class="mb-3 text-start">
+                        <label for="inputCorreo" class="form-label">Email</label>
+                        <input type="email" placeholder="Email" name="correoElectronico" class="form-control" id="inputCorreo" value="@ViewBag.CorreoElectronico" />
+                    </div>
+
+                    <div class="mb-3 text-start">
+                        <label for="inputContrasenia" class="form-label">Contraseña</label>
+                        <input type="password" placeholder="Contraseña" name="contrasenia" class="form-control" id="inputContrasenia" />
+                    </div>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger text-center py-2">@ViewBag.Error</div>
+                    }
+
+                    @if (ViewBag.Exito != null)
+                    {
+                        <div class="alert alert-success text-center py-2">@ViewBag.Exito</div>
+                    }
+
+                    <button type="submit" class="btn btn-primary w-100 mt-3">Iniciar Sesión</button>
+                </form>
+
+                <hr class="my-4" />
+
+                <p class="text-muted mb-2">¿No tenés cuenta?</p>
+                <a href="~/Usuario/AltaClienteOcasional" class="btn btn-outline-primary px-4">Registrarse</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "Comprar";
+}
+
+<style>
+    body {
+        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/img/home2.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card bg-white bg-opacity-75 p-5 shadow-sm">
+
+                <h2 class="mb-4 text-center">
+                    <i class="bi bi-cart-fill"></i> Comprar Pasaje
+                </h2>
+
+                @if (ViewBag.Vuelo == null)
+                {
+                    <div class="alert alert-danger text-center">No se pudo cargar el vuelo</div>
+                }
+                else
+                {
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger text-center">@TempData["Error"]</div>
+                    }
+                    else if (TempData["Exito"] != null)
+                    {
+                        <div class="alert alert-success text-center">@TempData["Exito"]</div>
+                    }
+
+                    <form method="post" action="/pasaje/comprar">
+                        <input type="hidden" name="nroVuelo" value="@ViewBag.Vuelo.NroVuelo" />
+
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item bg-transparent"><strong>Número de vuelo:</strong> @ViewBag.Vuelo.NroVuelo</li>
+                            <li class="list-group-item bg-transparent"><strong>Ruta:</strong> @ViewBag.Vuelo.Ruta.AeropuertoSalida.Ciudad - @ViewBag.Vuelo.Ruta.AeropuertoLlegada.Ciudad</li>
+                            <li class="list-group-item bg-transparent"><strong>Modelo Aeronave:</strong> @ViewBag.Vuelo.Aeronave.Modelo</li>
+                            <li class="list-group-item bg-transparent"><strong>Frecuencia:</strong> @string.Join(", ", ViewBag.Vuelo.Frecuencia)</li>
+                        </ul>
+
+                        <div class="mb-3">
+                            <label for="fechaVuelo" class="form-label">Fecha del vuelo</label>
+                            <input type="date" name="fechaVuelo" id="fechaVuelo" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tipoEquipaje" class="form-label">Tipo de equipaje</label>
+                            <select name="tipoEquipaje" id="tipoEquipaje" class="form-select" required>
+                                <option value="">Seleccione equipaje</option>
+                                <option value="0">LIGHT</option>
+                                <option value="1">CABINA</option>
+                                <option value="2">BODEGA</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <input type="submit" value="Comprar" class="btn btn-primary btn-lg" />
+                        </div>
+                    </form>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

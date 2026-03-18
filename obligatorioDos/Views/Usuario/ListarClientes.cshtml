@@ -1,0 +1,86 @@
+﻿@using Dominio
+
+@{
+    ViewData["Title"] = "Listado de Clientes";
+}
+
+<style>
+    body {
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/img/home2.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card p-5 shadow-sm bg-white bg-opacity-75">
+                <h2 class="text-center mb-4">Listado de Clientes</h2>
+
+                @if (ViewBag.Exito != null)
+                {
+                    <div class="alert alert-success text-center shadow-sm">
+                        <i class="bi bi-check-circle-fill"></i> @ViewBag.Exito
+                    </div>
+                }
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger text-center shadow-sm">
+                        <i class="bi bi-exclamation-triangle-fill"></i> @ViewBag.Error
+                    </div>
+                }
+
+                @if (ViewBag.Listado == null || ViewBag.Listado.Count == 0)
+                {
+                    <div class="alert alert-warning text-center">
+                        <i class="bi bi-info-circle"></i> No hay clientes para mostrar.
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle text-center">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Correo</th>
+                                    <th>Nombre</th>
+                                    <th>Documento</th>
+                                    <th>Tipo</th>
+                                    <th>Puntos / Elegible</th>
+                                    <th>Modificar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (Cliente c in ViewBag.Listado)
+                                {
+                                    <tr>
+                                        <td>@c.CorreoElectronico</td>
+                                        <td>@c.Nombre</td>
+                                        <td>@c.DocumentoIdentidad</td>
+                                        <td>@c.Rol()</td>
+                                        <td>
+                                            @if (c is ClientePremium premium)
+                                            {
+                                                @premium.Puntos
+                                            }
+                                            else if (c is ClienteOcasional ocasional)
+                                            {
+                                                @(ocasional.ElegibleRegaloCabina ? "Sí" : "No")
+                                            }
+                                        </td>
+                                        <td>
+                                            <a href="/Usuario/Modificar?correo=@c.CorreoElectronico" class="btn btn-primary btn-sm">
+                                                <i class="bi bi-pencil-square"></i> Modificar
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
